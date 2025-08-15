@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线面试系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>在线面试系统</h1>
+            <nav id="nav">
+                <button id="loginBtn" class="nav-btn">登录</button>
+                <button id="registerBtn" class="nav-btn">注册</button>
+                <button id="logoutBtn" class="nav-btn hidden">退出</button>
+                <span id="userInfo" class="hidden"></span>
+            </nav>
+        </header>
+
+        <main id="main">
+            <!-- 登录表单 -->
+            <div id="loginForm" class="form-container">
+                <h2>用户登录</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginUsername">用户名:</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">密码:</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit">登录</button>
+                </form>
+                <p>管理员登录请使用用户名: admin</p>
+            </div>
+
+            <!-- 注册表单 -->
+            <div id="registerForm" class="form-container hidden">
+                <h2>用户注册</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="registerUsername">用户名:</label>
+                        <input type="text" id="registerUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">邮箱:</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">密码:</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerName">真实姓名:</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">联系电话:</label>
+                        <input type="tel" id="registerPhone" required>
+                    </div>
+                    <button type="submit">注册</button>
+                </form>
+            </div>
+
+            <!-- 用户面试问卷 -->
+            <div id="interviewForm" class="form-container hidden">
+                <h2>面试问卷</h2>
+                <form id="interviewFormElement">
+                    <div class="form-group">
+                        <label for="position">应聘职位:</label>
+                        <select id="position" required>
+                            <option value="">请选择职位</option>
+                            <option value="frontend">前端工程师</option>
+                            <option value="backend">后端工程师</option>
+                            <option value="fullstack">全栈工程师</option>
+                            <option value="ui">UI设计师</option>
+                            <option value="product">产品经理</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">工作经验 (年):</label>
+                        <input type="number" id="experience" min="0" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="education">学历:</label>
+                        <select id="education" required>
+                            <option value="">请选择学历</option>
+                            <option value="bachelor">本科</option>
+                            <option value="master">硕士</option>
+                            <option value="doctor">博士</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="skills">技能描述:</label>
+                        <textarea id="skills" rows="4" placeholder="请描述您的专业技能..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="project">项目经验:</label>
+                        <textarea id="project" rows="4" placeholder="请描述您的项目经验..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="motivation">求职动机:</label>
+                        <textarea id="motivation" rows="3" placeholder="为什么选择我们公司？" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="salary">期望薪资 (万元/年):</label>
+                        <input type="number" id="salary" min="0" max="100" step="0.5" required>
+                    </div>
+                    <button type="submit">提交面试问卷</button>
+                </form>
+                <div id="submissionStatus" class="hidden">
+                    <h3>提交状态</h3>
+                    <p id="statusText"></p>
+                </div>
+            </div>
+
+            <!-- 管理员界面 -->
+            <div id="adminPanel" class="hidden">
+                <h2>管理员面板</h2>
+                <div class="admin-controls">
+                    <button id="refreshBtn">刷新数据</button>
+                    <select id="statusFilter">
+                        <option value="all">所有状态</option>
+                        <option value="pending">待审核</option>
+                        <option value="approved">已通过</option>
+                        <option value="rejected">未通过</option>
+                    </select>
+                </div>
+                <div id="applicantsList"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
